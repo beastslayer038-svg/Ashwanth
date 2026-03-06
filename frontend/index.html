@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Agriculture AI</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Server status banner -->
+    <div id="server-status" style="background:#f44336;color:white;padding:5px;text-align:center;display:none;">
+        ⚠️ Backend server is not reachable. Please start the API on <code>http://127.0.0.1:8000</code>.
+    </div>
+    <!-- Language Selector (also used for voice input) -->
+    <div class="lang-selector">
+        <select id="languageSelect" onchange="changeLanguage()">
+            <option value="en">English (Default)</option>
+            <option value="ta">Tamil (தமிழ்)</option>
+            <option value="te">Telugu (తెలుగు)</option>
+            <option value="hi">Hindi (हिंदी)</option>
+        </select>
+    </div>
+
+    <!-- Main Navigation / Hero Screen -->
+    <div id="main-menu" class="container active">
+        <header>
+            <h1>🌾 Smart Agriculture AI</h1>
+            <p>Empowering farmers with state-of-the-art predictive analytics.</p>
+        </header>
+
+        <div class="action-grid">
+            <button class="action-btn" onclick="showSection('crop-section')">
+                <span class="icon">🌱</span>
+                <h3>Crop Recommendation</h3>
+                <p>Find the best crop for your field</p>
+            </button>
+
+            <button class="action-btn" onclick="showSection('water-section')">
+                <span class="icon">💧</span>
+                <h3>Water Scarcity Prediction</h3>
+                <p>Analyze water needs</p>
+            </button>
+
+            <button class="action-btn" onclick="showSection('disease-section')">
+                <span class="icon">🦠</span>
+                <h3>Disease Detection</h3>
+                <p>Diagnose crop health</p>
+            </button>
+
+            <button class="action-btn" onclick="showSection('yield-section')">
+                <span class="icon">📊</span>
+                <h3>Yield Prediction</h3>
+                <p>Estimate crop production</p>
+            </button>
+        </div>
+    </div>
+
+
+    <!-- CROP PREDICTION SECTION -->
+    <div id="crop-section" class="container hidden section-view">
+        <button class="back-btn" onclick="showSection('main-menu')">← Back to Menu</button>
+        <div class="card glass-card">
+            <h2>Crop Recommendation</h2>
+            <p class="voice-instruction" style="text-align:center; font-size:0.9rem; opacity:0.8; margin-bottom:15px;">🎤 Tap the microphone icon to speak values</p>
+            <div class="input-grid">
+                <input id="nitrogen" placeholder="Nitrogen (e.g. 90)" type="number">
+                <input id="phosphorus" placeholder="Phosphorus (e.g. 42)" type="number">
+                <input id="potassium" placeholder="Potassium (e.g. 43)" type="number">
+                <input id="temperature" placeholder="Temperature °C (e.g. 28)" type="number" step="0.1">
+                <input id="humidity" placeholder="Humidity % (e.g. 75)" type="number" step="0.1">
+                <input id="ph" placeholder="Soil pH (e.g. 6.5)" type="number" step="0.1">
+                <input id="rainfall" placeholder="Rainfall mm (e.g. 180)" type="number" step="0.1">
+            </div>
+            <button class="predict-btn" onclick="predictCrop()">Predict Crop</button>
+            <div class="result-box">
+                <p id="cropResult"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- WATER SCARCITY SECTION -->
+    <div id="water-section" class="container hidden section-view">
+        <button class="back-btn" onclick="showSection('main-menu')">← Back to Menu</button>
+        <div class="card glass-card">
+            <h2>Water Scarcity Prediction</h2>
+            <p class="voice-instruction" style="text-align:center; font-size:0.9rem; opacity:0.8; margin-bottom:15px;">🎤 Tap the microphone icon to speak values</p>
+            <div class="input-grid">
+                <input id="wtemp" placeholder="Temperature °C (e.g. 32)" type="number" step="0.1">
+                <input id="whum" placeholder="Humidity % (e.g. 60)" type="number" step="0.1">
+                <input id="soil" placeholder="Soil Moisture % (e.g. 25)" type="number" step="0.1">
+                <input id="wrain" placeholder="Rainfall mm (e.g. 20)" type="number" step="0.1">
+            </div>
+            <button class="predict-btn" onclick="predictWater()">Check Water</button>
+            <div class="result-box">
+                <p id="waterResult"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DISEASE PREDICTION SECTION -->
+    <div id="disease-section" class="container hidden section-view">
+        <button class="back-btn" onclick="showSection('main-menu')">← Back to Menu</button>
+        <div class="card glass-card">
+            <h2>Crop Disease Detection</h2>
+            <div class="file-upload-wrapper">
+                <input type="file" id="leafImage" class="file-input">
+                <label for="leafImage" class="file-label">📸 Choose Leaf Image</label>
+                <span id="fileNameDisplay" class="file-name">No file chosen</span>
+            </div>
+            <button class="predict-btn" onclick="predictDisease()">Detect Disease</button>
+            <div class="result-box">
+                <p id="diseaseResult"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- YIELD PREDICTION SECTION -->
+    <div id="yield-section" class="container hidden section-view">
+        <button class="back-btn" onclick="showSection('main-menu')">← Back to Menu</button>
+        <div class="card glass-card">
+            <h2>Crop Yield Prediction</h2>
+            <p class="voice-instruction" style="text-align:center; font-size:0.9rem; opacity:0.8; margin-bottom:15px;">🎤 Tap the microphone icon to speak values</p>
+            <div class="input-grid">
+                <input id="ycrop" placeholder="Crop Name (e.g. Rice, Wheat, Maize)" type="text">
+                <input id="ytemp" placeholder="Temperature °C (e.g. 28)" type="number" step="0.1">
+                <input id="yrain" placeholder="Rainfall mm (e.g. 180)" type="number" step="0.1">
+                <input id="yhum" placeholder="Humidity % (e.g. 75)" type="number" step="0.1">
+                <input id="ysoil" placeholder="Soil Moisture % (e.g. 50)" type="number" step="0.1">
+                <input id="yn" placeholder="Nitrogen (e.g. 90)" type="number" step="0.1">
+                <input id="yp" placeholder="Phosphorus (e.g. 42)" type="number" step="0.1">
+                <input id="yk" placeholder="Potassium (e.g. 43)" type="number" step="0.1">
+            </div>
+            <button class="predict-btn" onclick="predictYield()">Predict Yield</button>
+            <div class="result-box">
+                <p id="yieldResult"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // File input name display logic
+        document.getElementById('leafImage').addEventListener('change', function (e) {
+            var fileName = e.target.files[0] ? e.target.files[0].name : "No file chosen";
+            document.getElementById('fileNameDisplay').textContent = fileName;
+        });
+
+        // Check backend server availability on load
+        async function checkServer() {
+            try {
+                const resp = await fetch('http://127.0.0.1:8000/');
+                if (!resp.ok) throw new Error('status ' + resp.status);
+                document.getElementById('server-status').style.display = 'none';
+            } catch (err) {
+                document.getElementById('server-status').style.display = 'block';
+            }
+        }
+        window.addEventListener('load', checkServer);
+    </script>
+</body>
+
+</html>
