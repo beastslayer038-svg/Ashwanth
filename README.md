@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Smart Agriculture AI
 
 This project provides a simple frontend (HTML/CSS/JS) paired with a FastAPI backend for the following tools:
@@ -15,3 +16,6 @@ The frontend now supports voice-based data entry using the browser's Web Speech 
 2. Start the backend: `python -m uvicorn app.app:app --reload`
 3. Open `frontend/index.html` in Chrome/Edge and allow microphone access when prompted.
 
+=======
+# Ashwanth
+>>>>>>> e4cad6c63a60ee03c70d8ca82328a2794957ee5b
